@@ -1,0 +1,33 @@
+variable,simbolo_latex,unidad_si_o_adim,estado_evidencia,valor_o_rango_simbolico,notas
+frecuencia_profunda,f_{\text{deep}},Hz,MODELO,2.2e5,220 kHz para regiones subcorticales profundas
+frecuencia_cortical,f_{\text{cort}},Hz,MODELO,6.5e5,650 kHz para aplicaciones corticales
+presion_pico_negativa,P_-,Pa,MODELO,3.0e5 +/- 0.5e5,0.3 +/- 0.05 MPa umbral de cavitacion estable
+duracion_pulso,\tau_{\text{pulso}},s,MODELO,1.0e-2,10 ms de duracion de pulso LIFU
+tasa_repeticion,f_{\text{rep}},Hz,MODELO,1.0,1 Hz tasa de repeticion de pulsos
+radio_equilibrio_mb,R_0,m,MODELO,1.5e-6,Radio de equilibrio para diametro medio 3.0 +/- 0.1 um
+diametro_medio_mb,D_{50},m,MODELO,2.5e-6 - 3.5e-6,Especificacion de lote por difraccion laser
+concentracion_mb,C_{\text{MB}},m^-3,MODELO,1.0e14 - 3.0e14,1 a 3 x 10^8 burbujas/mL por contador Coulter
+carga_d2_gly,m_{\text{D2-Gly}},kg,MODELO,4.75e-6 - 5.25e-6,4.75 a 5.25 mg/vial por UPLC-MS/MS
+frecuencia_vibracional_ch,\nu_{C-H},m^-1,HECHO,2.9e5,~2900 cm^-1 enlace C-H en glicina natural
+frecuencia_vibracional_cd,\nu_{C-D},m^-1,HECHO,2.1e5,~2100 cm^-1 enlace C-D en glicina deuterada
+efecto_isotopico_cinetico,\text{KIE},1,MODELO,3 - 7,Razon k_H/k_D verificada en laboratorio
+vida_media_h,t_{1/2}^{(H)},s,HECHO,1.8e3 - 2.7e3,30 a 45 minutos en plasma para glicina natural
+vida_media_d,t_{1/2}^{(D)},s,MODELO,9.0e3 - 1.08e4,2.5 a 3 horas en plasma para D2-Gly
+profundidad_focal,z_f,m,MODELO,3.0e-2 - 8.0e-2,30 a 80 mm rango focal de lente de metamaterial
+tamano_punto_focal,d_f,m,MODELO,2.5e-3 +/- 0.3e-3,2.5 +/- 0.3 mm resolucion espacial focal
+resolucion_2pp_xy,\Delta_{xy},m,MODELO,2.0e-7,200 nm resolucion lateral Nanoscribe 2PP
+resolucion_2pp_z,\Delta_z,m,MODELO,5.0e-7,500 nm resolucion axial Nanoscribe 2PP
+frecuencia_muestreo_opm,f_{\text{OPM}},Hz,MODELO,1.0e3,1 kHz frecuencia de muestreo de 128 sensores OPM-MEG
+sensibilidad_opm,S_{\text{OPM}},T*Hz^-0.5,MODELO,< 1.0e-14,< 10 fT/sqrt(Hz) en sensores QuSpin Gen-3
+indice_mecanico_max,\text{MI},1,MODELO,<= 0.5,Limite de diseno por debajo del tope FDA (1.9)
+indice_termico_max,\text{TI},1,MODELO,<= 0.3,Limite de diseno termico
+incremento_termico_max,\Delta T_{\max},K,MODELO,< 0.5,< 0.5 K calentamiento tisular maximo permitido
+liberacion_espontanea,L_{\text{esp}},1,MODELO,< 0.05,< 5% liberacion sin ultrasonido en plasma
+densidad_liquido,\rho,kg*m^-3,HECHO,simbolico,Densidad del medio fluido en Rayleigh-Plesset
+tension_superficial,\sigma,N*m^-1,HECHO,simbolico,Tension superficial en interfaz de microburbuja
+viscosidad_dinamica,\mu,Pa*s,HECHO,simbolico,Viscosidad del medio en Rayleigh-Plesset
+exponente_politropico,\gamma,1,HECHO,simbolico,Exponente politropico del gas perfluorobutano
+presion_estatica,P_0,Pa,HECHO,simbolico,Presion hidrostatica de equilibrio
+constante_cinetica_local,k_r,s^-1,NO_CONFIRMADO,NO_CONFIRMADO,Depende de orden de reaccion y microentorno en tejido vivo
+temperatura_local_tejido,T_{\text{loc}},K,NO_CONFIRMADO,NO_CONFIRMADO,Temperatura local en interfaz nanoestructurada in vivo
+eficacia_clinica_humana,\eta_{\text{clin}},1,HIPOTESIS,NO_CONFIRMADO,Pendiente de ensayos clinicos Fase 0 a III (2028-2031)
