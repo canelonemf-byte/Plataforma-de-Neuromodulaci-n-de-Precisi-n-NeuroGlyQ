@@ -30,4 +30,4 @@ exponente_politropico,\gamma,1,HECHO,simbolico,Exponente politropico del gas per
 presion_estatica,P_0,Pa,HECHO,simbolico,Presion hidrostatica de equilibrio
 constante_cinetica_local,k_r,s^-1,NO_CONFIRMADO,NO_CONFIRMADO,Depende de orden de reaccion y microentorno en tejido vivo
 temperatura_local_tejido,T_{\text{loc}},K,NO_CONFIRMADO,NO_CONFIRMADO,Temperatura local en interfaz nanoestructurada in vivo
-eficacia_clinica_humana,\eta_{\text{clin}},1,HIPOTESIS,NO_CONFIRMADO,Pendiente de ensayos clinicos Fase 0 a III (2028-2031)
+eficacia_clinica_humana,\eta_{\text{clin}},1,NO_CONFIRMADO,NO_CONFIRMADO,Pendiente de ensayos clinicos Fase 0 a III (2028-2031)
