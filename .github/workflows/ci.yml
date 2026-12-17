@@ -1,29 +1,38 @@
-name: ci
+name: NeuroGlyQ CI
+
 on:
   push:
-    branches: [main, master]
+    branches: [ main, master ]
   pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
+
 jobs:
-  py_compile:
+  audit-and-test:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Descargar codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - name: Compilar módulos Python
+          python-version: "3.12"
+
+      - name: Instalar dependencias de pruebas
         run: |
-          set -e
-          mapfile -t files < <(find . -name '*.py' -not -path './.git/*' -not -path './.venv/*' -not -path './venv/*' -not -path '*/__pycache__/*')
-          if [ ${#files[@]} -eq 0 ]; then echo "Sin archivos Python"; exit 0; fi
-          python -m py_compile "${files[@]}"
-          echo "py_compile OK (${#files[@]} archivos)"
-      - name: Tests (si existen)
+          python -m pip install --upgrade pip
+          pip install pytest pyyaml
+
+      - name: Ejecutar pruebas unitarias con pytest
         run: |
-          if [ -d tests ] || [ -d test ]; then
-            pip install pytest -q || true
-            python -m pytest -q || true
-          else
-            echo "Sin directorio tests"
-          fi
+          python -B -m pytest -v -p no:cacheprovider
+
+      - name: Ejecutar auditor pre-commit (unidades SI y limpieza)
+        run: |
+          python -B src/bots/repo_auditor.py --csv data/parametros_simbolicos.csv --root .
+
+      - name: Ejecutar simulacion del Algoritmo Maestro Multiescala
+        run: |
+          python -B -m src.algorithms.maestro_multiescala

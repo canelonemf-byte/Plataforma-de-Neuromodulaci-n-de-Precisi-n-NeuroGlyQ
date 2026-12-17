@@ -5,7 +5,8 @@ Verifica:
   1. UNIDADES_SI: validez de unidades SI y ausencia de cifras inventadas en NO_CONFIRMADO.
   2. EVIDENCIA: etiquetas validas {HECHO, MODELO, HIPOTESIS, NO_CONFIRMADO}.
   3. ECUACIONES: presencia de notacion LaTeX y definicion de simbolos en el CSV.
-  4. LIMPIEZA_REPO: deteccion de archivos temporales y duplicados por hash SHA-256.
+  4. LIMPIEZA_REPO: deteccion de archivos temporales y duplicados por hash SHA-256
+     (excluyendo directorios de control internos como .git).
 """
 
 from __future__ import annotations
@@ -22,6 +23,7 @@ from typing import Dict, List, Tuple
 VALID_EVIDENCE = {"HECHO", "MODELO", "HIPOTESIS", "NO_CONFIRMADO"}
 FORBIDDEN_SUFFIXES = (".bak", ".tmp", ".log")
 FORBIDDEN_NAMES = {".env", "__pycache__"}
+IGNORED_DIRS = {".git", ".pytest_cache", ".venv", "venv"}
 ALLOWED_SI_PATTERN = re.compile(
     r"^(1|Hz|Pa|m|s|K|kg|N|V|T|mol|J|W|C|A)(\^[-+]?[0-9]+(\.[0-9]+)?)?"
     r"(\*(1|Hz|Pa|m|s|K|kg|N|V|T|mol|J|W|C|A)(\^[-+]?[0-9]+(\.[0-9]+)?)?)*$"
@@ -127,6 +129,7 @@ def audit_repo_tree(root_dir: Path) -> List[Tuple[str, str, str, str]]:
     temp_files: List[Path] = []
 
     for dirpath, dirnames, filenames in os.walk(root_dir):
+        dirnames[:] = [d for d in dirnames if d not in IGNORED_DIRS]
         if "__pycache__" in dirnames:
             temp_files.append(Path(dirpath) / "__pycache__")
             dirnames.remove("__pycache__")
