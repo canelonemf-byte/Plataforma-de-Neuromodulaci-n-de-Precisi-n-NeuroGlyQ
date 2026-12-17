@@ -1,48 +1,42 @@
-# neuroglyq
+# Plataforma de Neuromodulación de Precisión NeuroGlyQ
 
-# neuroglyq  NeuroGlyQ: plataforma neuroinhibitoria de precisión cuántica guiada por IA.  **Autor:** Lázaro López Paz · **Licencia:** MIT (ver `LICENSE`)
+Repositorio técnico del ecosistema multiescala **NeuroGlyQ** (Bloques A–D), estructurado bajo auditoría de unidades del Sistema Internacional (SI) y niveles de evidencia científica (`HECHO`, `MODELO`, `HIPOTESIS`, `NO_CONFIRMADO`).
 
-## Autoría
+## Estructura del proyecto
 
-- **Autor:** Lázaro López Paz, El Prat de Llobregat, Barcelona, España
-- **ORCID:** [0000-0001-8601-1963](https://orcid.org/0000-0001-8601-1963)
-- Elaborado con asistencia de inteligencia artificial
-- Sin afiliaciones institucionales
-
-## Estado
-
-Proyecto en desarrollo / documentación. No afirmar validación experimental salvo que el código o los informes del propio repositorio lo demuestren.
-
-## Contenido (raíz)
-
-```
-DATOS_PENDIENTES.md
-datos_pendientes.yaml
-docs/
-LICENSE
-README.md
-REFERENCIAS.md
-requirements.txt
-tamano_muestra/
-tests/
+```text
+neuroglyq/
+├── data/
+│   └── parametros_simbolicos.csv          # 32 variables en unidades SI y estado de evidencia
+├── src/
+│   ├── quantum_core/
+│   │   └── zpe_kie_model.py               # Modelo ZPE y Efecto Isotópico Cinético (D2-Gly)
+│   ├── chem_bio_meta/
+│   │   └── rayleigh_plesset_meta.py       # Dinámica de cavitación estable y límites MI
+│   ├── algorithms/
+│   │   └── maestro_multiescala.py         # Algoritmo Maestro Multiescala y control MPC
+│   └── bots/
+│       └── repo_auditor.py                # Auditor pre-commit (SI, evidencia, LaTeX, SHA-256)
+├── tests/
+│   ├── test_dimensional_and_io.py         # Pruebas de esquema CSV y coherencia dimensional
+│   └── test_simuladores_neuroglyq.py      # Pruebas unitarias de los simuladores físicos
+└── .gitignore
 ```
 
-## Instalación
+## Verificación rápida en local (Python 3 estándar)
+
+No requiere librerías externas ni hardware cuántico (ejecución clásica verificada):
 
 ```bash
-pip install -r requirements.txt
+# 1. Auditoría de unidades SI, evidencia y limpieza de archivos
+python3 -B src/bots/repo_auditor.py --csv data/parametros_simbolicos.csv --root .
+
+# 2. Pruebas de esquema y coherencia dimensional
+python3 -B tests/test_dimensional_and_io.py
+
+# 3. Pruebas de los simuladores ZPE/KIE, Rayleigh-Plesset y Algoritmo Maestro
+python3 -B tests/test_simuladores_neuroglyq.py
+
+# 4. Ejecución directa del Algoritmo Maestro Multiescala
+python3 -B -m src.algorithms.maestro_multiescala
 ```
-
-
-## Uso
-
-Archivos Python principales (revisar cada uno antes de ejecutar):
-- `tamano_muestra/__init__.py`
-- `tamano_muestra/pendientes.py`
-- `tests/conftest.py`
-- `tests/test_tamano_muestra.py`
-
-
-## Licencia
-
-Ver archivo `LICENSE` (o `LICENSE.md`) en la raíz. Documentación bajo CC BY 4.0 cuando aplique; código habitualmente MIT, salvo indicación contraria.
