@@ -312,5 +312,14 @@ def main() -> int:
     return 0 if report["verdict"] == "PASS" else 1
 
 
+
+
+def audit_csv(csv_path: str | Path) -> list[tuple[str, str, str]]:
+    """Compatibilidad con tests heredados de NeuroGlyQ."""
+    p = Path(csv_path)
+    errs = check_parameters_csv(p)
+    return [(str(p), e, "[BLOQUEAR]") for e in errs]
+
+
 if __name__ == "__main__":
     raise SystemExit(main())
