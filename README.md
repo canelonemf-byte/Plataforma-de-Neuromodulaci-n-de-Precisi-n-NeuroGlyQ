@@ -79,3 +79,7 @@ python3 -B -m pytest tests/test_dimensional_and_io.py tests/test_simuladores_neu
 # 5. Ejecución directa del Algoritmo Maestro Multiescala
 python3 -B -m src.algorithms.maestro_multiescala
 ```
+
+## Autoría
+
+Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA (ORCID: [0000-0001-8601-1963](https://orcid.org/0000-0001-8601-1963)).
